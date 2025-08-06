@@ -60,16 +60,16 @@ server.addTool({
 
 // Start the server
 console.log("Starting MCP server in test mode with mock data");
-console.log("Starting MCP server on 0.0.0.0:3003");
+console.log("Starting MCP server on 0.0.0.0:3001");
 console.log("Server will be accessible via SSE transport");
 
 server.start({
-  transportType: "httpStream",
-  httpStream: {
-    port: 3003,
+  transportType: "sse",
+  sse: {
+    port: 3001,
     host: "0.0.0.0",
     endpoint: "/sse"
   }
 }).then(() => {
-  console.log("MCP server running on http://0.0.0.0:3003/sse");
+  console.log("MCP server running on http://0.0.0.0:3001/sse");
 }).catch(console.error);
